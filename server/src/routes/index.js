@@ -1,0 +1,18 @@
+const express = require('express');
+const mongoose = require('mongoose');
+const issueRoutes = require('./issueRoutes');
+
+const router = express.Router();
+
+router.get('/health', (req, res) => {
+  const databaseConnected = mongoose.connection.readyState === 1;
+
+  res.status(databaseConnected ? 200 : 503).json({
+    status: databaseConnected ? 'ok' : 'unavailable',
+    database: databaseConnected ? 'connected' : 'disconnected',
+  });
+});
+
+router.use('/issues', issueRoutes);
+
+module.exports = router;
