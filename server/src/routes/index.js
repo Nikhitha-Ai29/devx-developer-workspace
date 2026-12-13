@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const issueRoutes = require('./issueRoutes');
+const noteRoutes = require('./noteRoutes');
 
 const router = express.Router();
 
@@ -14,5 +15,6 @@ router.get('/health', (req, res) => {
 });
 
 router.use('/issues', issueRoutes);
+router.use('/notes', noteRoutes);
 
 module.exports = router;
